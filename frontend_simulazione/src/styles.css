@@ -423,3 +423,95 @@ body::after { width: 9rem; height: 9rem; left: 2rem; bottom: 18%; }
     linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 100%) top left / 100% 5px no-repeat,
     linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(240,249,255,.88) 100%);
 }
+
+/* =====================================================================
+   MENU HAMBURGER (Aero) e adattamento ai telefoni
+   ===================================================================== */
+.app-menu { display: flex; flex: 1; align-items: stretch; gap: 2rem; }
+.app-burger { display: none; }
+
+/* pulsante hamburger: gel azzurro con tre barre lucide che diventano una X */
+.app-burger {
+  width: 2.75rem; height: 2.75rem; padding: 0; align-self: center; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  background: var(--gel-blue); border: 1px solid #0a74bd; border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 2px 6px rgba(10, 120, 200, .45), 0 0 14px rgba(40, 170, 250, .4);
+  transition: filter .15s;
+}
+.app-burger:hover { filter: brightness(1.08); }
+.app-burger:focus-visible { outline: 2px solid var(--app-ink); outline-offset: 2px; }
+.app-burger span {
+  display: block; width: 1.3rem; height: 3px; border-radius: 2px; background: #fff;
+  box-shadow: 0 1px 1px rgba(0, 60, 110, .55); transition: transform .2s, opacity .2s;
+}
+.app-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.app-burger.open span:nth-child(2) { opacity: 0; }
+.app-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 767.98px) {
+  .page { padding-top: 1.25rem; padding-bottom: 2rem; }
+  .page-title { font-size: 1.45rem; }
+
+  /* navbar: logo + hamburger, il menu si apre sotto come pannello di vetro */
+  .app-navbar-inner { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0; min-height: 3.75rem; }
+  .app-brand { align-self: center; }
+  .app-burger { display: flex; }
+  .app-menu {
+    display: none; flex: 0 0 100%; flex-direction: column; gap: .75rem; padding: .85rem 0 1rem;
+    border-top: 1px solid #b5dcf6;
+  }
+  .app-menu.open { display: flex; animation: menu-in .18s ease-out; }
+  .app-links { flex-direction: column; gap: .35rem; margin: 0; }
+  .app-link { padding: .7rem 1rem; }
+  .app-user { justify-content: space-between; padding: .75rem 1rem 0; border-top: 1px solid #cfe6f7; }
+  .app-user-info { align-items: flex-start; }
+  .app-menu > .btn { align-self: stretch; }
+
+  /* intestazioni e filtri a tutta larghezza */
+  .page-header { flex-direction: column; align-items: stretch; }
+  .page-header > .btn { width: 100%; }
+  .filter-bar { gap: .75rem; }
+  .filter-bar > div, .filter-bar > .btn { flex: 1 1 100%; }
+  .filter-bar .form-select, .filter-bar .form-control { min-width: 0; width: 100%; }
+
+  /* riquadri e griglie */
+  .kpi-row { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  .kpi-value { font-size: 1.6rem; }
+  .card-grid { grid-template-columns: 1fr; }
+  .shortcuts-list { grid-template-columns: 1fr; gap: .75rem; }
+  .shortcut { flex-direction: row; justify-content: flex-start; padding: 1rem 1.25rem; gap: 1rem; }
+  .auth-box { margin-top: 1.25rem; padding: 1.5rem; }
+  .detail-panel { padding: 1.25rem; }
+  .toast-stack { top: 4.75rem; }
+  .todo-list li, .todo-link { flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .todo-list li > :last-child, .todo-link > :last-child { text-align: left !important; }
+
+  /* tabelle: ogni riga diventa una scheda con etichetta e valore */
+  .table-app thead { display: none; }
+  .table-app, .table-app tbody, .table-app tr { display: block; width: 100%; }
+  .table-app tbody tr { padding: .8rem 1rem; border-bottom: 1px solid var(--app-line); }
+  .table-app tbody tr:last-child { border-bottom: 0; }
+  .table-app tbody td {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .3rem 0; border: 0; text-align: right !important; white-space: normal !important;
+  }
+  .table-app tbody td::before {
+    content: attr(data-label); flex: 0 0 auto; text-align: left;
+    font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--app-mute);
+  }
+  .table-app tbody td[data-label=""]::before { display: none; }
+  .table-app tbody td:first-child { display: block; text-align: left !important; padding-bottom: .5rem; }
+  .table-app tbody td.text-end:last-child { flex-wrap: wrap; justify-content: flex-start; gap: .4rem; padding-top: .6rem; }
+  .table-app tbody td.text-end:last-child .btn { margin: 0 !important; }
+  .stat-cell { flex: 1; min-width: 0; }
+}
+/* schede dei corsi: mai più larghe dello schermo */
+.card-grid { grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); }
+@media (max-width: 767.98px) { .card-grid { grid-template-columns: 1fr; } }
+@media (max-width: 767.98px) {
+  .app-link { align-self: stretch; }
+  /* celle con più righe (titolo + dettaglio): etichetta sopra, valore sotto */
+  .table-app tbody td:has(> div):not(:first-child) { flex-direction: column; align-items: flex-start; gap: .1rem; text-align: left !important; }
+}

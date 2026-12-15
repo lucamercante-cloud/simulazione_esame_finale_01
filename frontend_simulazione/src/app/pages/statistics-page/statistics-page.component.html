@@ -81,11 +81,11 @@
       <tbody>
         @for (r of rows(); track r.mese + r.categoria) {
           <tr>
-            <td class="text-capitalize">{{ monthDate(r.mese) | date: 'MMMM yyyy' : 'UTC' }}</td>
-            <td>{{ r.categoria }}</td>
-            <td class="text-end">{{ r.numeroAssegnazioni }}</td>
-            <td class="text-end">{{ r.numeroCompletamenti }}</td>
-            <td>
+            <td class="text-capitalize" data-label="">{{ monthDate(r.mese) | date: 'MMMM yyyy' : 'UTC' }}</td>
+            <td data-label="Categoria">{{ r.categoria }}</td>
+            <td class="text-end" data-label="Assegnazioni">{{ r.numeroAssegnazioni }}</td>
+            <td class="text-end" data-label="Completamenti">{{ r.numeroCompletamenti }}</td>
+            <td data-label="Completamento">
               <div class="stat-cell">
                 <div class="bar" role="progressbar" [attr.aria-valuenow]="r.percentualeCompletamento" aria-valuemin="0" aria-valuemax="100">
                   <div class="bar-fill" [style.width.%]="r.percentualeCompletamento"></div>

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ROLE_LABELS, UserRole } from '../../entities/user.entity';
@@ -23,5 +23,9 @@ export class NavbarComponent {
   protected authSrv = inject(AuthService);
   protected user = this.authSrv.currentUser;
   protected links = computed(() => (this.user() ? NAV[this.user()!.role] : []));
+  protected open = signal(false);
   protected roleLabel = computed(() => (this.user() ? ROLE_LABELS[this.user()!.role] : ''));
+
+  toggle() { this.open.update(v => !v); }
+  close() { this.open.set(false); }
 }

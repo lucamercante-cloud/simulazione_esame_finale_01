@@ -51,20 +51,20 @@
         @for (c of courses(); track c.id) {
           <tr class="row-link" tabindex="0" title="Vedi le assegnazioni di questo corso"
             (click)="showAssignments(c)" (keydown.enter)="showAssignments(c)">
-            <td>
+            <td data-label="">
               <div class="fw-semibold">{{ c.title }}</div>
               @if (c.description) { <div class="small text-secondary">{{ c.description }}</div> }
             </td>
-            <td>{{ c.category }}</td>
-            <td class="text-end text-nowrap">{{ c.durationHours }} h</td>
-            <td>
+            <td data-label="Categoria">{{ c.category }}</td>
+            <td class="text-end text-nowrap" data-label="Durata">{{ c.durationHours }} h</td>
+            <td data-label="Tipo">
               @if (c.mandatory) { <span class="tag tag-warn">Obbligatorio</span> } @else { <span class="text-secondary">Facoltativo</span> }
             </td>
-            <td>
+            <td data-label="Stato">
               <span class="tag" [class.tag-ok]="c.active" [class.tag-off]="!c.active">{{ c.active ? 'Attivo' : 'Non attivo' }}</span>
             </td>
-            <td class="text-end">{{ c.assignmentsCount }}</td>
-            <td class="text-end text-nowrap" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">
+            <td class="text-end" data-label="Assegnazioni">{{ c.assignmentsCount }}</td>
+            <td class="text-end text-nowrap" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()" data-label="">
               <button type="button" class="btn btn-outline-dark btn-sm" (click)="openForm(c)">Modifica</button>
               @if (c.active) {
                 <button type="button" class="btn btn-outline-dark btn-sm ms-1" (click)="deactivate(c)">Disattiva</button>

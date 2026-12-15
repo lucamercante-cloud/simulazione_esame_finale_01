@@ -1,21 +1,29 @@
 <nav class="app-navbar">
   <div class="container app-navbar-inner">
-    <a routerLink="/" class="app-brand">ACADEMY</a>
+    <a routerLink="/" class="app-brand" (click)="close()">ACADEMY</a>
 
-    <div class="app-links">
-      @for (l of links(); track l.path) {
-        <a [routerLink]="l.path" routerLinkActive="active" class="app-link">{{ l.label }}</a>
-      }
-    </div>
+    <!-- pulsante hamburger: visibile solo su schermi piccoli -->
+    <button type="button" class="app-burger" [class.open]="open()" (click)="toggle()"
+      aria-label="Menu" aria-controls="app-menu" [attr.aria-expanded]="open()">
+      <span></span><span></span><span></span>
+    </button>
 
-    <a *ifNotAuthenticated routerLink="/login" class="btn btn-primary btn-sm">Accedi</a>
-
-    <div *ifAuthenticated class="app-user">
-      <div class="app-user-info">
-        <span class="app-user-name">{{ user()?.fullName }}</span>
-        <span class="app-user-role">{{ roleLabel() }}</span>
+    <div id="app-menu" class="app-menu" [class.open]="open()">
+      <div class="app-links">
+        @for (l of links(); track l.path) {
+          <a [routerLink]="l.path" routerLinkActive="active" class="app-link" (click)="close()">{{ l.label }}</a>
+        }
       </div>
-      <button type="button" class="btn btn-outline-dark btn-sm" (click)="authSrv.logout()">Esci</button>
+
+      <a *ifNotAuthenticated routerLink="/login" class="btn btn-primary btn-sm" (click)="close()">Accedi</a>
+
+      <div *ifAuthenticated class="app-user">
+        <div class="app-user-info">
+          <span class="app-user-name">{{ user()?.fullName }}</span>
+          <span class="app-user-role">{{ roleLabel() }}</span>
+        </div>
+        <button type="button" class="btn btn-outline-dark btn-sm" (click)="close(); authSrv.logout()">Esci</button>
+      </div>
     </div>
   </div>
 </nav>

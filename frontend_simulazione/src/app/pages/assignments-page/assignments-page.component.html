@@ -69,24 +69,24 @@
       <tbody>
         @for (a of assignments(); track a.id) {
           <tr>
-            <td>
+            <td data-label="">
               <div class="fw-semibold">{{ a.employee.fullName }}</div>
               <div class="small text-secondary">{{ a.employee.email }}</div>
             </td>
-            <td>
+            <td data-label="Corso">
               <div class="fw-semibold">{{ a.course.title }}</div>
               <div class="small text-secondary">{{ a.course.category }} · {{ a.course.durationHours }} h</div>
             </td>
-            <td class="text-nowrap">{{ a.assignedAt | date: 'dd/MM/yyyy' }}</td>
-            <td class="text-nowrap">{{ a.dueDate | date: 'dd/MM/yyyy' : 'UTC' }}</td>
-            <td><span class="tag" [class]="'tag ' + statusTag[a.status]">{{ statusLabel[a.status] }}</span></td>
-            <td class="text-nowrap">
+            <td class="text-nowrap" data-label="Assegnato il">{{ a.assignedAt | date: 'dd/MM/yyyy' }}</td>
+            <td class="text-nowrap" data-label="Scadenza">{{ a.dueDate | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+            <td data-label="Stato"><span class="tag" [class]="'tag ' + statusTag[a.status]">{{ statusLabel[a.status] }}</span></td>
+            <td class="text-nowrap" data-label="Completato il">
               @if (a.completedAt) {
                 {{ a.completedAt | date: 'dd/MM/yyyy' }}
                 @if (isLate(a)) { <div class="small text-danger">In ritardo</div> }
               } @else { <span class="text-secondary">—</span> }
             </td>
-            <td class="text-end text-nowrap">
+            <td class="text-end text-nowrap" data-label="">
               @if (isOpen(a)) {
                 <button type="button" class="btn btn-outline-dark btn-sm" (click)="editDue(a)">Scadenza</button>
                 <button type="button" class="btn btn-outline-dark btn-sm ms-1" (click)="cancel(a)">Annulla</button>
