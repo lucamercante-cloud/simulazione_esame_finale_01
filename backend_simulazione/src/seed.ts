@@ -93,7 +93,7 @@ export async function seed() {
 if (require.main === module) {
     mongoose.connect(env.mongoUrl)
         .then(seed)
-        .then(r => console.log(`Seed completato su ${env.mongoUrl}`, r))
+        .then(r => console.log(`Seed completato su ${env.mongoUrl.replace(/\/\/[^@]*@/, "//***@")}`, r))
         .catch(err => { console.error(err); process.exitCode = 1; })
         .finally(() => mongoose.disconnect());
 }
