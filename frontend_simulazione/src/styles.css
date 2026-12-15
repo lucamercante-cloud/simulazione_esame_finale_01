@@ -415,3 +415,11 @@ body::after { width: 9rem; height: 9rem; left: 2rem; bottom: 18%; }
   background: linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 50%, color-mix(in srgb, var(--c) 85%, #000) 52%, color-mix(in srgb, var(--c) 90%, #fff) 100%);
   color: var(--app-ink);
 }
+
+/* riquadri con striscia colorata in alto: la striscia è dentro lo sfondo, così segue gli angoli in modo pulito */
+.kpi, .course-card {
+  border-top-width: 1px; border-top-color: color-mix(in srgb, var(--c) 55%, #fff);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, #fff) 0%, var(--c) 100%) top left / 100% 5px no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(240,249,255,.88) 100%);
+}
