@@ -1,0 +1,46 @@
+<div class="auth-box auth-box-wide">
+  <h1 class="page-title">Registrazione</h1>
+  <p class="text-secondary mb-4">Crea un nuovo account.</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label for="firstName" class="form-label">Nome</label>
+        <input id="firstName" class="form-control" formControlName="firstName" [class.is-invalid]="invalid('firstName')" />
+        <div class="invalid-feedback">Obbligatorio</div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <label for="lastName" class="form-label">Cognome</label>
+        <input id="lastName" class="form-control" formControlName="lastName" [class.is-invalid]="invalid('lastName')" />
+        <div class="invalid-feedback">Obbligatorio</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input id="email" type="email" class="form-control" formControlName="email" autocomplete="username" [class.is-invalid]="invalid('email')" />
+      <div class="invalid-feedback">Inserisci un'email valida</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input id="password" type="password" class="form-control" formControlName="password" autocomplete="new-password" [class.is-invalid]="invalid('password')" />
+      <div class="invalid-feedback">La password non può essere vuota</div>
+    </div>
+
+    <div class="mb-4">
+      <label for="role" class="form-label">Ruolo</label>
+      <select id="role" class="form-select" formControlName="role">
+        @for (r of roles; track r[0]) {
+          <option [value]="r[0]">{{ r[1] }}</option>
+        }
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loading()">
+      {{ loading() ? 'Registrazione in corso...' : 'Registrati' }}
+    </button>
+  </form>
+
+  <p class="mt-4 mb-0">Hai già un account? <a routerLink="/login">Accedi</a></p>
+</div>

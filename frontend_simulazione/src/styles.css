@@ -1,0 +1,276 @@
+/* Bootstrap è già incluso in angular.json: qui solo gli stili del progetto.
+   Principi: linee pulite, nessun bordo arrotondato, pulsanti pieni e ben visibili,
+   colori accesi con un leggero bagliore (effetto luce) attorno ai riquadri. */
+
+/* =====================================================================
+   PALETTE E LUCE: tutto si cambia da qui
+   ===================================================================== */
+:root {
+  /* niente angoli arrotondati, ovunque */
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-border-radius-pill: 0;
+
+  /* colori principali */
+  --app-primary: #0a7fd9;        /* azzurro deciso */
+  --app-primary-dark: #0663b0;
+  --app-accent: #00b4e6;         /* ciano */
+  --app-ok: #00b87c;             /* verde acqua */
+  --app-warn: #f5a300;           /* ambra */
+  --app-bad: #f0345f;            /* rosso lampone */
+  --app-pro: #8b5cf6;            /* viola */
+  --app-off: #8a94a8;            /* grigio-azzurro (annullato) */
+
+  /* neutri */
+  --app-ink: #0b1b33;            /* testo */
+  --app-mute: #55688a;           /* testo secondario */
+  --app-line: #c6d8ee;           /* linee sottili */
+  --app-bg: #edf4fc;             /* sfondo pagina */
+  --app-hover: #e1eefb;          /* riga o voce sotto il mouse */
+
+  /* intensità della luce attorno ai riquadri: 0 = nessuna, 1 = fortissima */
+  --glow: 0.28;
+
+  --bs-primary: var(--app-primary);
+  --bs-primary-rgb: 10, 127, 217;
+  --bs-danger: var(--app-bad);
+  --bs-danger-rgb: 240, 52, 95;
+  --bs-secondary-rgb: 85, 104, 138;
+  --bs-secondary-color: var(--app-mute);
+  --bs-link-color: var(--app-primary);
+  --bs-link-color-rgb: 10, 127, 217;
+  --bs-link-hover-color: var(--app-primary-dark);
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--app-ink);
+  --bs-border-color: var(--app-line);
+}
+
+/* Riquadri con bordo colorato e luce dello stesso colore.
+   Il colore del singolo riquadro si cambia con --c (vedi i modificatori più sotto). */
+.panel, .kpi, .auth-box, .course-card, .shortcut, .app-toast, .modal-content {
+  --c: var(--app-primary);
+  border: 1px solid var(--c);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c) 18%, transparent),
+    0 0 12px color-mix(in srgb, var(--c) calc(var(--glow) * 100%), transparent),
+    0 0 30px -8px color-mix(in srgb, var(--c) calc(var(--glow) * 80%), transparent);
+}
+/* elementi cliccabili: la luce aumenta al passaggio del mouse */
+.kpi-link:hover, .course-card:hover, .shortcut:hover, .shortcut:focus-visible { --glow: 0.6; }
+
+body { background: var(--app-bg); }
+.page { padding-top: 2rem; padding-bottom: 3rem; }
+.page-title { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: .25rem; }
+
+/* ---------- Pulsanti: pieni o con bordo marcato, con la loro luce ---------- */
+.btn {
+  --c: var(--app-primary);
+  --glow: 0.4;
+  border-width: 1px; font-weight: 600; padding: .5rem 1.1rem;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--c) 22%, transparent),
+    0 0 10px color-mix(in srgb, var(--c) calc(var(--glow) * 100%), transparent),
+    0 0 24px -6px color-mix(in srgb, var(--c) calc(var(--glow) * 80%), transparent);
+}
+.btn:hover:not(:disabled) { --glow: 0.7; }
+.btn:disabled { box-shadow: none; }
+.btn-sm { padding: .35rem .8rem; }
+.btn-primary {
+  --bs-btn-bg: var(--app-primary); --bs-btn-border-color: var(--app-primary); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--app-primary-dark); --bs-btn-hover-border-color: var(--app-primary-dark); --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--app-primary-dark); --bs-btn-active-border-color: var(--app-primary-dark); --bs-btn-active-color: #fff;
+  --bs-btn-disabled-bg: var(--app-primary); --bs-btn-disabled-border-color: var(--app-primary);
+}
+/* "outline-dark" è il pulsante secondario: bordo e testo azzurri, si riempie al passaggio del mouse */
+.btn-outline-dark {
+  --bs-btn-bg: #fff; --bs-btn-color: var(--app-primary); --bs-btn-border-color: var(--app-primary);
+  --bs-btn-hover-bg: var(--app-primary); --bs-btn-hover-color: #fff; --bs-btn-hover-border-color: var(--app-primary);
+  --bs-btn-active-bg: var(--app-primary-dark); --bs-btn-active-color: #fff; --bs-btn-active-border-color: var(--app-primary-dark);
+  --bs-btn-disabled-bg: #fff; --bs-btn-disabled-color: var(--app-primary); --bs-btn-disabled-border-color: var(--app-primary);
+}
+.btn-danger {
+  --c: var(--app-bad);
+  --bs-btn-bg: var(--app-bad); --bs-btn-border-color: var(--app-bad); --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #d81f4a; --bs-btn-hover-border-color: #d81f4a; --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #d81f4a; --bs-btn-active-border-color: #d81f4a; --bs-btn-active-color: #fff;
+}
+
+/* ---------- Form ---------- */
+.form-control, .form-select { background-color: #fff; border-color: #9fb6d3; padding: .55rem .75rem; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--app-primary);
+  box-shadow: 0 0 0 1px var(--app-primary), 0 0 12px color-mix(in srgb, var(--app-primary) 35%, transparent);
+}
+.form-label { font-weight: 600; font-size: .875rem; margin-bottom: .3rem; }
+.form-check-input:checked { background-color: var(--app-primary); border-color: var(--app-primary); }
+.form-check-input { border-radius: 0 !important; }
+
+/* ---------- Pagine di accesso ---------- */
+.auth-box { max-width: 26rem; margin: 3rem auto 0; background: #fff; padding: 2rem; }
+.auth-box-wide { max-width: 34rem; }
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+  background: #fff; border-bottom: 1px solid var(--app-primary);
+  box-shadow: 0 2px 14px color-mix(in srgb, var(--app-primary) 25%, transparent);
+}
+.app-navbar-inner { display: flex; align-items: stretch; gap: 2rem; min-height: 3.5rem; }
+.app-brand { display: flex; align-items: center; font-weight: 800; letter-spacing: .18em; color: var(--app-primary); text-decoration: none; }
+.app-links { display: flex; align-items: stretch; gap: .25rem; margin-right: auto; }
+.app-link {
+  display: flex; align-items: center; padding: 0 1rem; color: var(--app-ink); text-decoration: none; font-weight: 500;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.app-link:hover { background: var(--app-hover); }
+.app-link.active { border-bottom-color: var(--app-primary); color: var(--app-primary); font-weight: 700; }
+.app-navbar .btn { align-self: center; }
+.app-user { display: flex; align-items: center; gap: 1rem; }
+.app-user-info { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+.app-user-name { font-weight: 600; font-size: .9rem; }
+.app-user-role { font-size: .75rem; color: var(--app-mute); text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---------- Toast (quadrati) ---------- */
+.toast-stack { position: fixed; top: 4.5rem; right: 1rem; z-index: 2000; display: flex; flex-direction: column; gap: .75rem; width: min(24rem, calc(100vw - 2rem)); }
+.app-toast {
+  display: flex; align-items: flex-start; gap: .75rem; background: #fff; color: var(--app-ink);
+  border-left: 5px solid var(--c); padding: .8rem 1rem;
+}
+.app-toast-success { --c: var(--app-ok); }
+.app-toast-danger { --c: var(--app-bad); }
+.app-toast-info { --c: var(--app-primary); }
+.app-toast-text { flex: 1; font-size: .925rem; }
+.app-toast-close { border: 0; background: none; font-size: 1.25rem; line-height: 1; padding: 0 .1rem; color: var(--app-mute); cursor: pointer; }
+.app-toast-close:hover { color: var(--app-ink); }
+
+/* ---------- Modali ---------- */
+.modal-content { background: #fff; --glow: 0.4; }
+.modal-header, .modal-footer { border-color: var(--app-line); }
+
+/* ---------- Intestazioni di pagina, filtri, pannelli e tabelle ---------- */
+.page-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+.filter-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; }
+.filter-bar .form-select, .filter-bar .form-control { min-width: 12rem; }
+.panel { background: #fff; }
+.panel-message { margin: 0; padding: 2.5rem 1rem; text-align: center; color: var(--app-mute); }
+.table-app { margin: 0; --bs-table-bg: #fff; --bs-table-color: var(--app-ink); --bs-table-border-color: var(--app-line); }
+.table-app thead th {
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--app-mute);
+  border-bottom: 2px solid var(--app-primary); padding: .75rem 1rem; background: #fff;
+}
+.table-app tbody td { padding: .75rem 1rem; vertical-align: middle; }
+
+/* etichette di stato: colore + luce */
+.tag {
+  --c: var(--app-ink);
+  display: inline-block; white-space: nowrap; padding: .15rem .55rem; font-size: .75rem; font-weight: 700;
+  color: color-mix(in srgb, var(--c) 82%, #000); border: 1px solid var(--c);
+  text-transform: uppercase; letter-spacing: .03em;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 28%, transparent);
+}
+.tag-ok { --c: var(--app-ok); }
+.tag-off { --c: var(--app-off); }
+.tag-warn { --c: var(--app-warn); }
+.tag-bad { --c: var(--app-bad); }
+.tag-info { --c: var(--app-primary); }
+
+/* ---------- Elenco con spunte (nuova assegnazione) ---------- */
+.pick-list { border: 1px solid #9fb6d3; background: #fff; max-height: 15rem; overflow-y: auto; }
+.pick-message { margin: 0; padding: 1.25rem 1rem; color: var(--app-mute); text-align: center; }
+.pick-item { display: flex; align-items: center; gap: .75rem; padding: .55rem .9rem; border-bottom: 1px solid var(--app-line); cursor: pointer; margin: 0; }
+.pick-item:last-child { border-bottom: 0; }
+.pick-item:hover { background: var(--app-hover); }
+
+/* riga della tabella cliccabile */
+.table-app tbody tr.row-link { cursor: pointer; }
+.table-app tbody tr.row-link:hover > td { background: var(--app-hover); }
+.table-app tbody tr.row-link:focus-visible { outline: 2px solid var(--app-primary); outline-offset: -2px; }
+
+/* ---------- Schede dei corsi (area dipendente) ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 1.25rem; }
+.course-card { display: flex; flex-direction: column; background: #fff; border-top: 4px solid var(--c); padding: 1.1rem 1.25rem; cursor: pointer; }
+.course-card:focus-visible { outline: 2px solid var(--app-primary); outline-offset: 3px; }
+.course-card.status-completed { --c: var(--app-ok); }
+.course-card.status-expired { --c: var(--app-bad); }
+.course-card.status-cancelled { --c: var(--app-off); }
+.course-card-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 .4rem; }
+.course-card-meta { display: flex; align-items: center; gap: .75rem; font-size: .875rem; color: var(--app-mute); margin-bottom: .75rem; }
+.course-card-dates { display: flex; gap: 2rem; margin: 0 0 .5rem; }
+.course-card-dates dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--app-mute); font-weight: 600; }
+.course-card-dates dd { margin: 0; font-weight: 600; }
+.course-card-actions { margin-top: auto; padding-top: 1rem; }
+
+/* ---------- Dettaglio ---------- */
+.back-link { color: var(--app-primary); font-weight: 600; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.detail-panel { padding: 1.5rem 1.75rem; }
+.detail-heading { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--app-mute); border-bottom: 2px solid var(--app-primary); padding-bottom: .4rem; margin: 1.5rem 0 .75rem; }
+.detail-heading:first-child { margin-top: 0; }
+.detail-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 0; }
+.detail-list dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--app-mute); font-weight: 600; }
+.detail-list dd { margin: 0; font-weight: 600; }
+
+/* ---------- Riquadri con i numeri (statistiche e home) ---------- */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+.kpi { background: #fff; border-top: 4px solid var(--c); padding: 1rem 1.25rem; }
+.kpi-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; color: var(--app-mute); }
+.kpi-value { font-size: 2rem; font-weight: 800; line-height: 1.2; color: var(--c); }
+.kpi-accent { --c: var(--app-accent); }
+.kpi-ok { --c: var(--app-ok); }
+.kpi-bad { --c: var(--app-bad); }
+a.kpi { color: inherit; text-decoration: none; display: block; }
+
+.stat-col { width: 22rem; }
+.stat-cell { display: flex; align-items: center; gap: .75rem; }
+.bar { flex: 1; height: .9rem; background: #dbe7f5; border: 1px solid #b9cce5; }
+.bar-fill { height: 100%; background: var(--app-primary); box-shadow: 0 0 8px color-mix(in srgb, var(--app-primary) 60%, transparent); }
+.stat-value { min-width: 4.5rem; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Home ---------- */
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; padding: .9rem 1.25rem; border-bottom: 2px solid var(--app-primary); }
+.panel-head h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--app-mute); margin: 0; }
+.todo-list { list-style: none; margin: 0; padding: 0; }
+.todo-list li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.25rem; border-bottom: 1px solid var(--app-line); }
+.todo-list li:last-child { border-bottom: 0; }
+.todo-list li:has(.todo-link) { padding: 0; }
+.todo-link { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: .8rem 1.25rem; color: inherit; text-decoration: none; }
+.todo-link:hover { background: var(--app-hover); }
+
+/* riquadro dei collegamenti in fondo alla pagina */
+.home { min-height: calc(100vh - 9rem); display: flex; flex-direction: column; }
+.shortcuts { margin-top: auto; padding-top: 2rem; }
+.shortcuts-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--app-mute); border-bottom: 2px solid var(--app-primary); padding-bottom: .4rem; margin: 0 0 1.25rem; }
+.shortcuts-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem; }
+.shortcut {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; padding: 1.4rem 1rem;
+  background: #fff; color: var(--app-primary); text-decoration: none; font-weight: 700;
+}
+.shortcut:hover, .shortcut:focus-visible { background: var(--app-primary); color: #fff; }
+
+/* ---------- Gauge del completamento totale (statistiche) ---------- */
+.stats-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+.gauge-tile { padding-bottom: .75rem; }
+.gauge { position: relative; max-width: 10rem; margin: .5rem auto 0; }
+.gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gauge-track, .gauge-fill { fill: none; stroke-width: 18; }
+.gauge-track { stroke: #dbe7f5; }
+.gauge-fill { stroke: var(--app-primary); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--app-primary) 55%, transparent)); transition: stroke-dasharray .6s ease; }
+.gauge-value { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; font-size: 1.35rem; font-weight: 800; line-height: 1; color: var(--app-primary); }
+.gauge-min, .gauge-max { position: absolute; bottom: -1.1rem; font-size: .7rem; font-weight: 600; color: var(--app-mute); }
+.gauge-min { left: 3%; }
+.gauge-max { right: 1%; }
+@media (max-width: 768px) { .stats-top { grid-template-columns: 1fr; } }
+
+/* ---------- Pulsanti della home: un colore pastello ciascuno ---------- */
+.shortcut:nth-child(3n+1) { --c: #a58bff; }   /* lilla */
+.shortcut:nth-child(3n+2) { --c: #3fcf9f; }   /* menta */
+.shortcut:nth-child(3n)   { --c: #ff9a73; }   /* pesca */
+.shortcut {
+  background: color-mix(in srgb, var(--c) 16%, #fff);
+  color: color-mix(in srgb, var(--c) 60%, #1a1030);
+}
+.shortcut:hover, .shortcut:focus-visible { background: var(--c); color: var(--app-ink); }
+.stats-top .kpi { display: flex; flex-direction: column; justify-content: center; }
+.stats-top .gauge-tile { justify-content: flex-start; padding-bottom: 1.6rem; }

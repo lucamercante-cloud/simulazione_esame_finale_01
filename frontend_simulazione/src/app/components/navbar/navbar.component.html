@@ -1,0 +1,21 @@
+<nav class="app-navbar">
+  <div class="container app-navbar-inner">
+    <a routerLink="/" class="app-brand">ACADEMY</a>
+
+    <div class="app-links">
+      @for (l of links(); track l.path) {
+        <a [routerLink]="l.path" routerLinkActive="active" class="app-link">{{ l.label }}</a>
+      }
+    </div>
+
+    <a *ifNotAuthenticated routerLink="/login" class="btn btn-primary btn-sm">Accedi</a>
+
+    <div *ifAuthenticated class="app-user">
+      <div class="app-user-info">
+        <span class="app-user-name">{{ user()?.fullName }}</span>
+        <span class="app-user-role">{{ roleLabel() }}</span>
+      </div>
+      <button type="button" class="btn btn-outline-dark btn-sm" (click)="authSrv.logout()">Esci</button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,17 @@
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="modal-header"><h2 class="modal-title fs-5">Modifica scadenza</h2></div>
+  <div class="modal-body">
+    <p class="mb-3">
+      <strong>{{ assignment.course.title }}</strong><br />
+      <span class="text-secondary">{{ assignment.employee.fullName }}</span>
+    </p>
+    <label for="dueDate" class="form-label">Nuova scadenza</label>
+    <input id="dueDate" type="date" class="form-control" formControlName="dueDate"
+      [class.is-invalid]="form.controls.dueDate.touched && form.controls.dueDate.invalid" />
+    <div class="invalid-feedback">Inserisci una data</div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="modal.dismiss()">Annulla</button>
+    <button type="submit" class="btn btn-primary" [disabled]="saving()">{{ saving() ? 'Salvataggio...' : 'Salva' }}</button>
+  </div>
+</form>

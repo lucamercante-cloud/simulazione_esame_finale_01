@@ -1,0 +1,101 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Assegnazioni</h1>
+    <p class="text-secondary mb-0">Assegna i corsi ai dipendenti e controlla lo stato della formazione.</p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="openCreate()">Nuova assegnazione</button>
+</div>
+
+<form [formGroup]="filters" class="filter-bar">
+  <div>
+    <label for="f-stato" class="form-label">Stato</label>
+    <select id="f-stato" class="form-select" formControlName="stato">
+      <option value="">Tutti</option>
+      @for (s of statuses; track s[0]) { <option [value]="s[0]">{{ s[1] }}</option> }
+    </select>
+  </div>
+  <div>
+    <label for="f-categoria" class="form-label">Categoria</label>
+    <select id="f-categoria" class="form-select" formControlName="categoria">
+      <option value="">Tutte</option>
+      @for (c of categories(); track c) { <option [value]="c">{{ c }}</option> }
+    </select>
+  </div>
+  <div>
+    <label for="f-corso" class="form-label">Corso</label>
+    <select id="f-corso" class="form-select" formControlName="corso">
+      <option value="">Tutti</option>
+      @for (c of courses(); track c.id) { <option [value]="c.id">{{ c.title }}</option> }
+    </select>
+  </div>
+  <div>
+    <label for="f-dipendente" class="form-label">Dipendente</label>
+    <select id="f-dipendente" class="form-select" formControlName="dipendente">
+      <option value="">Tutti</option>
+      @for (e of employees(); track e.id) { <option [value]="e.id">{{ e.fullName }}</option> }
+    </select>
+  </div>
+  <div>
+    <label for="f-da" class="form-label">Scadenza dal</label>
+    <input id="f-da" type="date" class="form-control" formControlName="scadenzaDa" />
+  </div>
+  <div>
+    <label for="f-a" class="form-label">Scadenza al</label>
+    <input id="f-a" type="date" class="form-control" formControlName="scadenzaA" />
+  </div>
+  <button type="button" class="btn btn-outline-dark" [disabled]="!hasFilters()" (click)="resetFilters()">Azzera filtri</button>
+</form>
+
+<div class="panel">
+  @if (loading()) {
+    <p class="panel-message">Caricamento in corso...</p>
+  } @else if (assignments().length === 0) {
+    <p class="panel-message">
+      {{ hasFilters() ? 'Nessuna assegnazione corrisponde ai filtri.' : 'Non ci sono ancora assegnazioni. Creane una con "Nuova assegnazione".' }}
+    </p>
+  } @else {
+    <table class="table table-app">
+      <thead>
+        <tr>
+          <th>Dipendente</th>
+          <th>Corso</th>
+          <th>Assegnato il</th>
+          <th>Scadenza</th>
+          <th>Stato</th>
+          <th>Completato il</th>
+          <th class="text-end">Azioni</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of assignments(); track a.id) {
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ a.employee.fullName }}</div>
+              <div class="small text-secondary">{{ a.employee.email }}</div>
+            </td>
+            <td>
+              <div class="fw-semibold">{{ a.course.title }}</div>
+              <div class="small text-secondary">{{ a.course.category }} · {{ a.course.durationHours }} h</div>
+            </td>
+            <td class="text-nowrap">{{ a.assignedAt | date: 'dd/MM/yyyy' }}</td>
+            <td class="text-nowrap">{{ a.dueDate | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+            <td><span class="tag" [class]="'tag ' + statusTag[a.status]">{{ statusLabel[a.status] }}</span></td>
+            <td class="text-nowrap">
+              @if (a.completedAt) {
+                {{ a.completedAt | date: 'dd/MM/yyyy' }}
+                @if (isLate(a)) { <div class="small text-danger">In ritardo</div> }
+              } @else { <span class="text-secondary">—</span> }
+            </td>
+            <td class="text-end text-nowrap">
+              @if (isOpen(a)) {
+                <button type="button" class="btn btn-outline-dark btn-sm" (click)="editDue(a)">Scadenza</button>
+                <button type="button" class="btn btn-outline-dark btn-sm ms-1" (click)="cancel(a)">Annulla</button>
+              }
+              <button type="button" class="btn btn-danger btn-sm ms-1" (click)="remove(a)">Elimina</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

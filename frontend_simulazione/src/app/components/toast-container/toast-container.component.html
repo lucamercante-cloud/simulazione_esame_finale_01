@@ -1,0 +1,8 @@
+<div class="toast-stack" aria-live="polite">
+  @for (t of toastSrv.toasts(); track t.id) {
+    <div class="app-toast" [class]="'app-toast app-toast-' + t.type" role="alert">
+      <span class="app-toast-text">{{ t.message }}</span>
+      <button type="button" class="app-toast-close" aria-label="Chiudi" (click)="toastSrv.remove(t.id)">&times;</button>
+    </div>
+  }
+</div>

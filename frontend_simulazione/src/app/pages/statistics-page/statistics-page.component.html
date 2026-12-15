@@ -1,0 +1,94 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Statistiche</h1>
+    <p class="text-secondary mb-0">Assegnazioni e completamenti per mese e categoria. Le assegnazioni annullate non vengono contate.</p>
+  </div>
+</div>
+
+<form [formGroup]="filters" class="filter-bar">
+  <div>
+    <label for="f-da" class="form-label">Dal mese</label>
+    <input id="f-da" type="month" class="form-control" formControlName="da" />
+  </div>
+  <div>
+    <label for="f-a" class="form-label">Al mese</label>
+    <input id="f-a" type="month" class="form-control" formControlName="a" />
+  </div>
+  <div>
+    <label for="f-categoria" class="form-label">Categoria</label>
+    <select id="f-categoria" class="form-select" formControlName="categoria">
+      <option value="">Tutte</option>
+      @for (c of categories(); track c) { <option [value]="c">{{ c }}</option> }
+    </select>
+  </div>
+  <div>
+    <label for="f-dipendente" class="form-label">Dipendente</label>
+    <select id="f-dipendente" class="form-select" formControlName="dipendente">
+      <option value="">Tutti</option>
+      @for (e of employees(); track e.id) { <option [value]="e.id">{{ e.fullName }}</option> }
+    </select>
+  </div>
+  <button type="button" class="btn btn-outline-dark" [disabled]="!hasFilters()" (click)="resetFilters()">Azzera filtri</button>
+</form>
+
+@if (loading()) {
+  <div class="panel"><p class="panel-message">Caricamento in corso...</p></div>
+} @else if (rows().length === 0) {
+  <div class="panel"><p class="panel-message">Nessun dato per i filtri selezionati.</p></div>
+} @else {
+  <div class="stats-top">
+    <div class="kpi">
+      <div class="kpi-label">Assegnazioni</div>
+      <div class="kpi-value">{{ totalAssigned() }}</div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">Completamenti</div>
+      <div class="kpi-value">{{ totalCompleted() }}</div>
+    </div>
+    <div class="kpi gauge-tile">
+      <div class="kpi-label">Percentuale di completamento totale</div>
+      <div class="gauge" role="img" [attr.aria-label]="'Completamento totale ' + (totalPercentage() | number: '1.0-2') + '%'">
+        <svg viewBox="0 0 200 112" aria-hidden="true">
+          <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" pathLength="100" />
+          <path class="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" pathLength="100"
+            [attr.stroke-dasharray]="totalPercentage() + ' 100'" />
+        </svg>
+        <div class="gauge-value">{{ totalPercentage() | number: '1.0-2' }}%</div>
+        <span class="gauge-min">0%</span>
+        <span class="gauge-max">100%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <table class="table table-app">
+      <thead>
+        <tr>
+          <th>Mese</th>
+          <th>Categoria</th>
+          <th class="text-end">Assegnazioni</th>
+          <th class="text-end">Completamenti</th>
+          <th class="stat-col">Completamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows(); track r.mese + r.categoria) {
+          <tr>
+            <td class="text-capitalize">{{ monthDate(r.mese) | date: 'MMMM yyyy' : 'UTC' }}</td>
+            <td>{{ r.categoria }}</td>
+            <td class="text-end">{{ r.numeroAssegnazioni }}</td>
+            <td class="text-end">{{ r.numeroCompletamenti }}</td>
+            <td>
+              <div class="stat-cell">
+                <div class="bar" role="progressbar" [attr.aria-valuenow]="r.percentualeCompletamento" aria-valuemin="0" aria-valuemax="100">
+                  <div class="bar-fill" [style.width.%]="r.percentualeCompletamento"></div>
+                </div>
+                <span class="stat-value">{{ r.percentualeCompletamento | number: '1.0-2' }}%</span>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

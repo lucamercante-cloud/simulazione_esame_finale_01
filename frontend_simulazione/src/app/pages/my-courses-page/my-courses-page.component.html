@@ -1,0 +1,48 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">I miei corsi</h1>
+    <p class="text-secondary mb-0">I corsi che ti sono stati assegnati, in ordine di scadenza.</p>
+  </div>
+</div>
+
+<form [formGroup]="filters" class="filter-bar">
+  <div>
+    <label for="f-stato" class="form-label">Stato</label>
+    <select id="f-stato" class="form-select" formControlName="stato">
+      <option value="">Tutti</option>
+      @for (s of statuses; track s[0]) { <option [value]="s[0]">{{ s[1] }}</option> }
+    </select>
+  </div>
+  <div>
+    <label for="f-categoria" class="form-label">Categoria</label>
+    <select id="f-categoria" class="form-select" formControlName="categoria">
+      <option value="">Tutte</option>
+      @for (c of categories(); track c) { <option [value]="c">{{ c }}</option> }
+    </select>
+  </div>
+  <div>
+    <label for="f-da" class="form-label">Scadenza dal</label>
+    <input id="f-da" type="date" class="form-control" formControlName="scadenzaDa" />
+  </div>
+  <div>
+    <label for="f-a" class="form-label">Scadenza al</label>
+    <input id="f-a" type="date" class="form-control" formControlName="scadenzaA" />
+  </div>
+  <button type="button" class="btn btn-outline-dark" [disabled]="!hasFilters()" (click)="resetFilters()">Azzera filtri</button>
+</form>
+
+@if (loading()) {
+  <div class="panel"><p class="panel-message">Caricamento in corso...</p></div>
+} @else if (assignments().length === 0) {
+  <div class="panel">
+    <p class="panel-message">
+      {{ hasFilters() ? 'Nessun corso corrisponde ai filtri.' : 'Non hai ancora corsi assegnati.' }}
+    </p>
+  </div>
+} @else {
+  <div class="card-grid">
+    @for (a of assignments(); track a.id) {
+      <app-assignment-card [assignment]="a" (cardClick)="open(a)" (completeClick)="complete(a)" />
+    }
+  </div>
+}

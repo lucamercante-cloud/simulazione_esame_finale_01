@@ -1,0 +1,62 @@
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <div class="modal-header"><h2 class="modal-title fs-5">Nuova assegnazione</h2></div>
+
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-md-7 mb-3">
+        <label for="course" class="form-label">Corso</label>
+        <select id="course" class="form-select" formControlName="course" (change)="onCourseChange()"
+          [class.is-invalid]="form.controls.course.touched && form.controls.course.invalid">
+          <option value="">Seleziona un corso</option>
+          @for (c of courses; track c.id) {
+            <option [value]="c.id">{{ c.title }} ({{ c.category }})</option>
+          }
+        </select>
+        <div class="invalid-feedback">Scegli un corso</div>
+      </div>
+      <div class="col-md-5 mb-3">
+        <label for="dueDate" class="form-label">Scadenza</label>
+        <input id="dueDate" type="date" class="form-control" formControlName="dueDate" [min]="today"
+          [class.is-invalid]="form.controls.dueDate.touched && form.controls.dueDate.invalid" />
+        <div class="invalid-feedback">Inserisci una data</div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end mb-1">
+      <span class="form-label mb-0">Dipendenti</span>
+      @if (employees().length > 0) {
+        <button type="button" class="btn btn-outline-dark btn-sm" (click)="toggleAll()">
+          {{ allSelected() ? 'Deseleziona tutti' : 'Seleziona tutti' }}
+        </button>
+      }
+    </div>
+
+    <div class="pick-list">
+      @if (!form.controls.course.value) {
+        <p class="pick-message">Scegli prima un corso: vedrai i dipendenti a cui si può assegnare.</p>
+      } @else if (loadingEmployees()) {
+        <p class="pick-message">Caricamento...</p>
+      } @else if (employees().length === 0) {
+        <p class="pick-message">Questo corso è già stato assegnato a tutti i dipendenti.</p>
+      } @else {
+        @for (e of employees(); track e.id) {
+          <label class="pick-item">
+            <input type="checkbox" class="form-check-input" [checked]="selected().has(e.id)" (change)="toggle(e.id)" />
+            <span>{{ e.fullName }}</span>
+            <span class="text-secondary small ms-auto">{{ e.email }}</span>
+          </label>
+        }
+      }
+    </div>
+    @if (selected().size > 0) {
+      <div class="small text-secondary mt-1">{{ selected().size }} selezionati</div>
+    }
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline-dark" (click)="modal.dismiss()">Annulla</button>
+    <button type="submit" class="btn btn-primary" [disabled]="!canSave()">
+      {{ saving() ? 'Salvataggio...' : 'Assegna' }}
+    </button>
+  </div>
+</form>

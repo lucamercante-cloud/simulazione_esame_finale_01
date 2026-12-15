@@ -1,0 +1,81 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Catalogo corsi</h1>
+    <p class="text-secondary mb-0">Crea e gestisci i corsi. Clicca su un corso per vederne le assegnazioni.</p>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="openForm()">Nuovo corso</button>
+</div>
+
+<form [formGroup]="filters" class="filter-bar">
+  <div>
+    <label for="f-categoria" class="form-label">Categoria</label>
+    <select id="f-categoria" class="form-select" formControlName="categoria">
+      <option value="">Tutte</option>
+      @for (c of categories(); track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </div>
+  <div>
+    <label for="f-attivo" class="form-label">Stato</label>
+    <select id="f-attivo" class="form-select" formControlName="attivo">
+      <option value="">Tutti</option>
+      <option value="true">Attivi</option>
+      <option value="false">Non attivi</option>
+    </select>
+  </div>
+  <button type="button" class="btn btn-outline-dark" [disabled]="!hasFilters()" (click)="resetFilters()">Azzera filtri</button>
+</form>
+
+<div class="panel">
+  @if (loading()) {
+    <p class="panel-message">Caricamento in corso...</p>
+  } @else if (total() === 0) {
+    <p class="panel-message">
+      {{ hasFilters() ? 'Nessun corso corrisponde ai filtri.' : 'Non ci sono ancora corsi. Crea il primo con "Nuovo corso".' }}
+    </p>
+  } @else {
+    <table class="table table-app">
+      <thead>
+        <tr>
+          <th>Corso</th>
+          <th>Categoria</th>
+          <th class="text-end">Durata</th>
+          <th>Tipo</th>
+          <th>Stato</th>
+          <th class="text-end">Assegnazioni</th>
+          <th class="text-end">Azioni</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of courses(); track c.id) {
+          <tr class="row-link" tabindex="0" title="Vedi le assegnazioni di questo corso"
+            (click)="showAssignments(c)" (keydown.enter)="showAssignments(c)">
+            <td>
+              <div class="fw-semibold">{{ c.title }}</div>
+              @if (c.description) { <div class="small text-secondary">{{ c.description }}</div> }
+            </td>
+            <td>{{ c.category }}</td>
+            <td class="text-end text-nowrap">{{ c.durationHours }} h</td>
+            <td>
+              @if (c.mandatory) { <span class="tag tag-warn">Obbligatorio</span> } @else { <span class="text-secondary">Facoltativo</span> }
+            </td>
+            <td>
+              <span class="tag" [class.tag-ok]="c.active" [class.tag-off]="!c.active">{{ c.active ? 'Attivo' : 'Non attivo' }}</span>
+            </td>
+            <td class="text-end">{{ c.assignmentsCount }}</td>
+            <td class="text-end text-nowrap" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">
+              <button type="button" class="btn btn-outline-dark btn-sm" (click)="openForm(c)">Modifica</button>
+              @if (c.active) {
+                <button type="button" class="btn btn-outline-dark btn-sm ms-1" (click)="deactivate(c)">Disattiva</button>
+              }
+              @if (c.assignmentsCount === 0) {
+                <button type="button" class="btn btn-danger btn-sm ms-1" (click)="remove(c)">Elimina</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

@@ -1,0 +1,33 @@
+<article class="course-card" [class]="'course-card status-' + assignment().status" tabindex="0" title="Vedi il dettaglio"
+  (click)="cardClick.emit()" (keydown.enter)="cardClick.emit()">
+  <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+    <span class="small text-secondary text-uppercase fw-semibold">{{ assignment().course.category }}</span>
+    <span class="tag" [class]="'tag ' + statusTag[assignment().status]">{{ statusLabel[assignment().status] }}</span>
+  </div>
+
+  <h2 class="course-card-title">{{ assignment().course.title }}</h2>
+  @if (assignment().course.description) { <p class="small text-secondary mb-2">{{ assignment().course.description }}</p> }
+
+  <div class="course-card-meta">
+    <span>{{ assignment().course.durationHours }} h</span>
+    @if (assignment().course.mandatory) { <span class="tag tag-warn">Obbligatorio</span> }
+  </div>
+
+  <dl class="course-card-dates">
+    <div><dt>Scadenza</dt><dd>{{ assignment().dueDate | date: 'dd/MM/yyyy' : 'UTC' }}</dd></div>
+    @if (assignment().completedAt) {
+      <div><dt>Completato il</dt><dd>{{ assignment().completedAt | date: 'dd/MM/yyyy' }}</dd></div>
+    }
+  </dl>
+
+  @if (dueText(assignment()); as text) {
+    <div class="small fw-semibold" [class.text-danger]="assignment().status === 'expired'">{{ text }}</div>
+  }
+  @if (isLate(assignment())) { <div class="small text-danger fw-semibold">Completato in ritardo</div> }
+
+  @if (canComplete(assignment())) {
+    <div class="course-card-actions" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">
+      <button type="button" class="btn btn-primary btn-sm" (click)="completeClick.emit()">Segna come completato</button>
+    </div>
+  }
+</article>
