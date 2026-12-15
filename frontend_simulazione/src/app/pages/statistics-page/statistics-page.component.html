@@ -49,9 +49,16 @@
       <div class="kpi-label">Percentuale di completamento totale</div>
       <div class="gauge" role="img" [attr.aria-label]="'Completamento totale ' + (totalPercentage() | number: '1.0-2') + '%'">
         <svg viewBox="0 0 200 112" aria-hidden="true">
+          <defs>
+            <linearGradient id="gauge-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6fd0ff" />
+              <stop offset="1" stop-color="#0a7fd9" />
+            </linearGradient>
+          </defs>
           <path class="gauge-track" d="M 20 100 A 80 80 0 0 1 180 100" pathLength="100" />
           <path class="gauge-fill" d="M 20 100 A 80 80 0 0 1 180 100" pathLength="100"
-            [attr.stroke-dasharray]="totalPercentage() + ' 100'" />
+            [attr.stroke-dasharray]="totalPercentage() + ' 100'"
+            [attr.visibility]="totalPercentage() > 0 ? 'visible' : 'hidden'" />
         </svg>
         <div class="gauge-value">{{ totalPercentage() | number: '1.0-2' }}%</div>
         <span class="gauge-min">0%</span>
