@@ -9,7 +9,7 @@
       <h1 class="page-title">{{ a.course.title }}</h1>
     </div>
     <div class="d-flex align-items-center gap-3">
-      <span class="tag" [class]="'tag ' + statusTag[a.status]">{{ statusLabel[a.status] }}</span>
+      <span class="tag" [class]="'tag ' + statusTag[statusOf(a)]">{{ statusLabel[statusOf(a)] }}</span>
       @if (canComplete(a)) {
         <button type="button" class="btn btn-primary" (click)="complete()">Segna come completato</button>
       }
@@ -36,10 +36,10 @@
         <dt>Scadenza</dt>
         <dd>
           {{ a.dueDate | date: 'dd/MM/yyyy' : 'UTC' }}
-          @if (dueText(a); as text) { <span class="small fw-semibold ms-2" [class.text-danger]="a.status === 'expired'">{{ text }}</span> }
+          @if (dueText(a); as text) { <span class="small fw-semibold ms-2" [class.text-danger]="a.expired">{{ text }}</span> }
         </dd>
       </div>
-      <div><dt>Stato</dt><dd>{{ statusLabel[a.status] }}</dd></div>
+      <div><dt>Stato</dt><dd>{{ statusLabel[statusOf(a)] }}</dd></div>
       @if (a.completedAt) {
         <div>
           <dt>Completato il</dt>

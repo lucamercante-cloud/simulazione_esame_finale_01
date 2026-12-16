@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
-import { Assignment, canComplete, dueText, isLate, STATUS_LABELS, STATUS_TAGS } from '../../entities/assignment.entity';
+import { Assignment, canComplete, dueText, isLate, STATUS_LABELS, STATUS_TAGS, statusOf } from '../../entities/assignment.entity';
 
 // Scheda di un corso assegnato (area dipendente).
 //   <app-assignment-card-employee [assignment]="a" (cardClick)="open(a)" (completeClick)="complete(a)" />
@@ -20,4 +20,5 @@ export class AssignmentCardEmployeeComponent {
   dueText = dueText;
   isLate = isLate;
   canComplete = canComplete;
+  statusOf = statusOf;
 }

@@ -1,5 +1,5 @@
 import { IsDateString, IsIn, IsMongoId, IsOptional } from 'class-validator';
-import { ASSIGNMENT_STATUSES, AssignmentStatus } from './assignment.entity';
+import { ASSIGNMENT_FILTER_STATES, AssignmentFilterState } from './assignment.entity';
 
 export class CreateAssignmentDto {
     @IsMongoId()
@@ -21,8 +21,8 @@ export class UpdateAssignmentDto {
 
 export class QueryAssignmentDto {
     @IsOptional()
-    @IsIn(ASSIGNMENT_STATUSES)
-    stato?: AssignmentStatus;
+    @IsIn(ASSIGNMENT_FILTER_STATES)
+    stato?: AssignmentFilterState;
 
     @IsOptional()
     @IsMongoId()

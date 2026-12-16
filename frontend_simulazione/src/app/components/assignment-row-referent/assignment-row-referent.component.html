@@ -8,7 +8,7 @@
     </td>
     <td class="text-nowrap" data-label="Assegnato il">{{ assignment().assignedAt | date: 'dd/MM/yyyy' }}</td>
     <td class="text-nowrap" data-label="Scadenza">{{ assignment().dueDate | date: 'dd/MM/yyyy' : 'UTC' }}</td>
-    <td data-label="Stato"><span class="tag" [class]="'tag ' + statusTag[assignment().status]">{{ statusLabel[assignment().status] }}</span></td>
+    <td data-label="Stato"><span class="tag" [class]="'tag ' + statusTag[statusOf(assignment())]">{{ statusLabel[statusOf(assignment())] }}</span></td>
     <td class="text-nowrap" data-label="Completato il">
       @if (assignment().completedAt) {
         {{ assignment().completedAt | date: 'dd/MM/yyyy' }}

@@ -24,6 +24,11 @@ const assignmentSchema = new Schema<Assignment>({
     }
 });
 
+// "Scaduto" non si salva: si calcola ogni volta confrontando la scadenza con adesso
+assignmentSchema.virtual('expired').get(function () {
+    return this.status === 'assigned' && this.dueDate < new Date();
+});
+
 assignmentSchema.index({ employee: 1, status: 1 });
 assignmentSchema.index({ course: 1 });
 

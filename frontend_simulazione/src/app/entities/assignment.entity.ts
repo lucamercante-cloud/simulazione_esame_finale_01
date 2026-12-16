@@ -1,8 +1,11 @@
 import { User } from './user.entity';
 import { Course } from './course.entity';
 
-// Allineato con il backend (assignment.entity.ts)
-export type AssignmentStatus = 'assigned' | 'completed' | 'expired' | 'cancelled';
+// Allineato con il backend (assignment.entity.ts).
+// Il database salva solo questi tre stati...
+export type StoredStatus = 'assigned' | 'completed' | 'cancelled';
+// ..."scaduto" arriva come flag "expired" (virtual del backend): lo stato mostrato a video li unisce
+export type AssignmentStatus = StoredStatus | 'expired';
 
 export const STATUS_LABELS: Record<AssignmentStatus, string> = {
   assigned: 'Assegnato',
@@ -25,9 +28,13 @@ export interface Assignment {
   employee: User;
   assignedAt: string;
   dueDate: string;
-  status: AssignmentStatus;
+  status: StoredStatus;
+  expired: boolean;     // true = ancora "assigned" ma con la scadenza già passata
   completedAt?: string;
 }
+
+// stato da mostrare: "scaduto" ha la precedenza su "assegnato"
+export const statusOf = (a: Assignment): AssignmentStatus => (a.expired ? 'expired' : a.status);
 
 export interface AssignmentFilters {
   stato?: AssignmentStatus;
@@ -52,4 +59,4 @@ export function dueText(a: Assignment, now = new Date()): string {
 }
 
 export const isLate = (a: Assignment) => a.status === 'completed' && !!a.completedAt && a.completedAt > a.dueDate;
-export const canComplete = (a: Assignment) => a.status === 'assigned' || a.status === 'expired';
+export const canComplete = (a: Assignment) => a.status === 'assigned'; // anche se scaduta

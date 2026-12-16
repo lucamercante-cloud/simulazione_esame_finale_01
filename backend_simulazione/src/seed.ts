@@ -33,30 +33,31 @@ export const SEED_COURSES = [
 ];
 
 // [indice corso, indice dipendente (0 = Luca ... 4 = Andrea), assegnato il, scadenza, stato, completato il]
+// "Scaduto" non si salva: è un'assegnazione 'assigned' con la scadenza già passata (virtual "expired")
 type Row = [number, number, string, string, AssignmentStatus, string?];
 export const SEED_ASSIGNMENTS: Row[] = [
     // agosto
     [0, 0, '2026-08-03', '2026-08-31', 'completed', '2026-08-20'],
     [0, 1, '2026-08-03', '2026-08-31', 'completed', '2026-08-28'],
-    [0, 2, '2026-08-10', '2026-08-31', 'expired'],
+    [0, 2, '2026-08-10', '2026-08-31', 'assigned'],    // scadenza passata: risulta scaduto
     [8, 0, '2026-08-17', '2026-09-15', 'completed', '2026-09-01'],
     // settembre
     [1, 0, '2026-09-07', '2026-10-07', 'completed', '2026-10-10'],     // completato in ritardo
-    [1, 3, '2026-09-07', '2026-10-07', 'expired'],
+    [1, 3, '2026-09-07', '2026-10-07', 'assigned'],    // scadenza passata: risulta scaduto
     [4, 1, '2026-09-14', '2026-10-14', 'completed', '2026-09-30'],
     [4, 2, '2026-09-14', '2026-10-14', 'cancelled'],
     [3, 4, '2026-09-21', '2026-11-30', 'completed', '2026-11-12'],
     // ottobre
     [2, 1, '2026-10-05', '2026-11-05', 'completed', '2026-10-28'],
-    [2, 2, '2026-10-05', '2026-11-05', 'expired'],
+    [2, 2, '2026-10-05', '2026-11-05', 'assigned'],    // scadenza passata: risulta scaduto
     [6, 3, '2026-10-12', '2026-11-12', 'completed', '2026-11-05'],
     [6, 4, '2026-10-12', '2026-11-12', 'cancelled'],
     [7, 0, '2026-10-19', '2026-11-19', 'completed', '2026-11-10'],
     // novembre
     [4, 0, '2026-11-02', '2026-11-30', 'completed', '2026-11-20'],
-    [4, 3, '2026-11-02', '2026-11-30', 'expired'],
+    [4, 3, '2026-11-02', '2026-11-30', 'assigned'],    // scadenza passata: risulta scaduto
     [5, 1, '2026-11-09', '2027-01-31', 'assigned'],
-    [8, 1, '2026-11-16', '2026-12-10', 'expired'],
+    [8, 1, '2026-11-16', '2026-12-10', 'assigned'],    // scadenza passata: risulta scaduto
     [8, 2, '2026-11-16', '2026-12-31', 'completed', '2026-12-02'],
     // dicembre
     [3, 0, '2026-12-01', '2027-01-15', 'assigned'],

@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Assignment, AssignmentStatus, canComplete, dueText } from '../../entities/assignment.entity';
+import { Assignment, AssignmentStatus, canComplete, dueText, statusOf } from '../../entities/assignment.entity';
 import { AssignmentService } from '../../services/assignment.service';
 import { AuthService } from '../../services/auth.service';
 import { CourseService } from '../../services/course.service';
@@ -40,7 +40,7 @@ export class HomeComponent implements OnInit {
   loading = signal(true);
   dueText = dueText;
 
-  private count = (status: AssignmentStatus) => computed(() => this.assignments().filter(a => a.status === status).length);
+  private count = (status: AssignmentStatus) => computed(() => this.assignments().filter(a => statusOf(a) === status).length);
   assigned = this.count('assigned');
   expired = this.count('expired');
   completed = this.count('completed');
@@ -48,7 +48,7 @@ export class HomeComponent implements OnInit {
   // l'elenco arriva già ordinato per scadenza: gli scaduti vengono per primi
   // referente: le prossime assegnazioni in scadenza; dipendente: i corsi ancora da completare
   upcoming = computed(() =>
-    this.assignments().filter(a => (this.isReferent() ? a.status === 'assigned' : canComplete(a))).slice(0, 5)
+    this.assignments().filter(a => (this.isReferent() ? statusOf(a) === 'assigned' : canComplete(a))).slice(0, 5)
   );
   upcomingTotal = computed(() => this.assignments().filter(a => canComplete(a)).length);
 

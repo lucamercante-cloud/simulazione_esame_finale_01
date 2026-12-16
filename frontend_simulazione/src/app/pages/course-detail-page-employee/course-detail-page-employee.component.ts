@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '../../services/toast.service';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal.component';
-import { Assignment, canComplete, dueText, isLate, STATUS_LABELS, STATUS_TAGS } from '../../entities/assignment.entity';
+import { Assignment, canComplete, dueText, isLate, STATUS_LABELS, STATUS_TAGS, statusOf } from '../../entities/assignment.entity';
 import { AssignmentService } from '../../services/assignment.service';
 
 // /miei-corsi/:id  ->  l'id arriva come input() grazie a withComponentInputBinding
@@ -26,6 +26,7 @@ export class CourseDetailPageEmployeeComponent implements OnInit {
 
   statusLabel = STATUS_LABELS;
   statusTag = STATUS_TAGS;
+  statusOf = statusOf;
   dueText = dueText;
   isLate = isLate;
   canComplete = canComplete;

@@ -4,19 +4,18 @@ import { CourseModel } from '../course/course.model';
 import { User } from '../user/user.entity';
 import { UserModel } from '../user/user.model';
 import { CreateAssignmentDto, QueryAssignmentDto, UpdateAssignmentDto } from './assignment.dto';
-import { Assignment } from './assignment.entity';
+import { Assignment, AssignmentFilterState } from './assignment.entity';
 import { AssignmentModel } from './assignment.model';
 
 const POPULATE = ['course', 'employee'];
 
 export class AssignmentService {
-    // Lo stato "scaduto" non si salva con un timer: ogni volta che si legge, le assegnazioni in
-    // corso con scadenza passata vengono portate a "expired".
-    private async syncExpired() {
-        await AssignmentModel.updateMany(
-            { status: 'assigned', dueDate: { $lt: new Date() } },
-            { status: 'expired' }
-        );
+    // "Scaduto" non è salvato nel database (è il virtual "expired" del model): per filtrarlo
+    // si traduce in "assegnato con scadenza passata". "assigned" nel filtro = in corso e non scaduto.
+    private statusCondition(stato: AssignmentFilterState, now = new Date()): Record<string, any> {
+        if (stato === 'expired') return { status: 'assigned', dueDate: { $lt: now } };
+        if (stato === 'assigned') return { status: 'assigned', dueDate: { $gte: now } };
+        return { status: stato };
     }
 
     // il dipendente lavora solo sulle proprie assegnazioni, il referente su tutte
@@ -25,12 +24,11 @@ export class AssignmentService {
     }
 
     async find(filters: QueryAssignmentDto, user: User): Promise<Assignment[]> {
-        await this.syncExpired();
-
         const query: Record<string, any> = this.scope(user);
+        const and: Record<string, any>[] = [];
 
         if (filters.stato) {
-            query.status = filters.stato;
+            and.push(this.statusCondition(filters.stato));
         }
         if (filters.corso) {
             query.course = filters.corso;
@@ -45,17 +43,21 @@ export class AssignmentService {
             query.employee = filters.dipendente;
         }
         if (filters.scadenzaDa || filters.scadenzaA) {
-            query.dueDate = {
-                ...(filters.scadenzaDa && { $gte: new Date(filters.scadenzaDa) }),
-                ...(filters.scadenzaA && { $lte: endOfDay(filters.scadenzaA) })
-            };
+            and.push({
+                dueDate: {
+                    ...(filters.scadenzaDa && { $gte: new Date(filters.scadenzaDa) }),
+                    ...(filters.scadenzaA && { $lte: endOfDay(filters.scadenzaA) })
+                }
+            });
+        }
+        if (and.length) {
+            query.$and = and;
         }
 
         return AssignmentModel.find(query).populate(POPULATE).sort({ dueDate: 1 });
     }
 
     async getById(id: string, user: User): Promise<Assignment> {
-        await this.syncExpired();
         // l'assegnazione di un altro dipendente è "non trovata", non "vietata"
         const assignment = await AssignmentModel.findOne({ _id: id, ...this.scope(user) }).populate(POPULATE);
         if (!assignment) {
@@ -104,16 +106,13 @@ export class AssignmentService {
 
     async update(id: string, data: UpdateAssignmentDto, user: User): Promise<Assignment> {
         const assignment = await this.getById(id, user);
-        if (assignment.status !== 'assigned' && assignment.status !== 'expired') {
+        if (assignment.status !== 'assigned') {
             throw new BadRequestError('Un\'assegnazione completata o annullata non può essere modificata');
         }
 
         const dueDate = endOfDay(data.dueDate);
         const doc = await AssignmentModel.findById(id);
-        doc!.dueDate = dueDate;
-        if (doc!.status === 'expired' && dueDate > new Date()) {
-            doc!.status = 'assigned'; // scadenza spostata in avanti: torna in corso
-        }
+        doc!.dueDate = dueDate; // se la nuova scadenza è nel futuro, "expired" torna da solo false
         await doc!.save(); // il model controlla che la scadenza non preceda l'assegnazione
 
         return this.getById(id, user);

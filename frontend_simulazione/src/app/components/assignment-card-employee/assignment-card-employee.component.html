@@ -1,8 +1,8 @@
-<article class="course-card" [class]="'course-card status-' + assignment().status" tabindex="0" title="Vedi il dettaglio"
+<article class="course-card" [class]="'course-card status-' + statusOf(assignment())" tabindex="0" title="Vedi il dettaglio"
   (click)="cardClick.emit()" (keydown.enter)="cardClick.emit()">
   <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
     <span class="small text-secondary text-uppercase fw-semibold">{{ assignment().course.category }}</span>
-    <span class="tag" [class]="'tag ' + statusTag[assignment().status]">{{ statusLabel[assignment().status] }}</span>
+    <span class="tag" [class]="'tag ' + statusTag[statusOf(assignment())]">{{ statusLabel[statusOf(assignment())] }}</span>
   </div>
 
   <h2 class="course-card-title">{{ assignment().course.title }}</h2>
@@ -21,7 +21,7 @@
   </dl>
 
   @if (dueText(assignment()); as text) {
-    <div class="small fw-semibold" [class.text-danger]="assignment().status === 'expired'">{{ text }}</div>
+    <div class="small fw-semibold" [class.text-danger]="statusOf(assignment()) === 'expired'">{{ text }}</div>
   }
   @if (isLate(assignment())) { <div class="small text-danger fw-semibold">Completato in ritardo</div> }
 
