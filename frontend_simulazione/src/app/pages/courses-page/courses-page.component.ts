@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '../../services/toast.service';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal.component';
+import { CourseCardComponent } from '../../components/course-card/course-card.component';
 import { CourseFormModalComponent } from '../../components/course-form-modal/course-form-modal.component';
 import { toQueryParams } from '../../utils/query-params';
 import { Course, CourseFilters } from '../../entities/course.entity';
@@ -12,7 +13,7 @@ import { CourseService } from '../../services/course.service';
 
 @Component({
   selector: 'app-courses-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CourseCardComponent],
   templateUrl: './courses-page.component.html',
   styleUrl: './courses-page.component.css'
 })
