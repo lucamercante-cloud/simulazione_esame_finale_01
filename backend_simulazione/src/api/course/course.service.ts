@@ -9,14 +9,14 @@ import { CourseModel } from './course.model';
 
 export class CourseService {
     async find(filters: QueryCourseDto): Promise<Course[]> {
-        const query: QueryFilter<Course> = {};
+        const conditions: QueryFilter<Course>[] = [];
         if (filters.categoria) {
-            query.category = filters.categoria;
+            conditions.push({ category: filters.categoria })
         }
         if (filters.attivo !== undefined) {
-            query.active = filters.attivo;
+            conditions.push({ active: filters.attivo })
         }
-        return CourseModel.find(query).sort({ title: 1 });
+        return CourseModel.find(conditions.length ? { $and: conditions } : {});
     }
 
     async getById(id: string): Promise<Course | null> {

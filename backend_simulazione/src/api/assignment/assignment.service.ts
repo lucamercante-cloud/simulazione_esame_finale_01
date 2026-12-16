@@ -24,37 +24,33 @@ export class AssignmentService {
     }
 
     async find(filters: QueryAssignmentDto, user: User): Promise<Assignment[]> {
-        const query: Record<string, any> = this.scope(user);
-        const and: Record<string, any>[] = [];
+        // ogni filtro aggiunge una condizione alla lista: alla fine valgono tutte insieme ($and)
+        const conditions: Record<string, any>[] = [this.scope(user)];
 
         if (filters.stato) {
-            and.push(this.statusCondition(filters.stato));
+            conditions.push(this.statusCondition(filters.stato));
         }
         if (filters.corso) {
-            query.course = filters.corso;
+            conditions.push({ course: filters.corso });
         }
         if (filters.categoria) {
             // la categoria è del corso: prima cerco i corsi di quella categoria
             const courses = await CourseModel.find({ category: filters.categoria }, '_id');
-            const ids = courses.map(c => c.id).filter(id => !filters.corso || id === filters.corso);
-            query.course = { $in: ids };
+            conditions.push({ course: { $in: courses.map(c => c.id) } });
         }
         if (user.role === 'referente' && filters.dipendente) {
-            query.employee = filters.dipendente;
+            conditions.push({ employee: filters.dipendente });
         }
         if (filters.scadenzaDa || filters.scadenzaA) {
-            and.push({
+            conditions.push({
                 dueDate: {
                     ...(filters.scadenzaDa && { $gte: new Date(filters.scadenzaDa) }),
                     ...(filters.scadenzaA && { $lte: endOfDay(filters.scadenzaA) })
                 }
             });
         }
-        if (and.length) {
-            query.$and = and;
-        }
 
-        return AssignmentModel.find(query).populate(POPULATE).sort({ dueDate: 1 });
+        return AssignmentModel.find({ $and: conditions }).populate(POPULATE).sort({ dueDate: 1 });
     }
 
     async getById(id: string, user: User): Promise<Assignment> {
