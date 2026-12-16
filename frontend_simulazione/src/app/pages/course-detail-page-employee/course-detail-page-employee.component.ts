@@ -9,12 +9,12 @@ import { AssignmentService } from '../../services/assignment.service';
 
 // /miei-corsi/:id  ->  l'id arriva come input() grazie a withComponentInputBinding
 @Component({
-  selector: 'app-my-course-detail-page',
+  selector: 'app-course-detail-page-employee',
   imports: [RouterLink, DatePipe],
-  templateUrl: './my-course-detail-page.component.html',
-  styleUrl: './my-course-detail-page.component.css'
+  templateUrl: './course-detail-page-employee.component.html',
+  styleUrl: './course-detail-page-employee.component.css'
 })
-export class MyCourseDetailPageComponent implements OnInit {
+export class CourseDetailPageEmployeeComponent implements OnInit {
   id = input.required<string>();
 
   private assignmentSrv = inject(AssignmentService);

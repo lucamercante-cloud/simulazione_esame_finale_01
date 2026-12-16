@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
@@ -11,18 +10,19 @@ import { User } from '../../entities/user.entity';
 import { Course } from '../../entities/course.entity';
 import { CourseService } from '../../services/course.service';
 import { UserService } from '../../services/user.service';
+import { AssignmentRowReferentComponent } from '../../components/assignment-row-referent/assignment-row-referent.component';
 import { AssignmentFormModalComponent } from '../../components/assignment-form-modal/assignment-form-modal.component';
 import { AssignmentDueModalComponent } from '../../components/assignment-due-modal/assignment-due-modal.component';
-import { Assignment, AssignmentFilters, AssignmentStatus, isLate, STATUS_LABELS, STATUS_TAGS } from '../../entities/assignment.entity';
+import { Assignment, AssignmentFilters, AssignmentStatus, STATUS_LABELS } from '../../entities/assignment.entity';
 import { AssignmentService } from '../../services/assignment.service';
 
 @Component({
-  selector: 'app-assignments-page',
-  imports: [ReactiveFormsModule, DatePipe],
-  templateUrl: './assignments-page.component.html',
-  styleUrl: './assignments-page.component.css'
+  selector: 'app-assignments-page-referent',
+  imports: [ReactiveFormsModule, AssignmentRowReferentComponent],
+  templateUrl: './assignments-page-referent.component.html',
+  styleUrl: './assignments-page-referent.component.css'
 })
-export class AssignmentsPageComponent implements OnInit {
+export class AssignmentsPageReferentComponent implements OnInit {
   private assignmentSrv = inject(AssignmentService);
   private courseSrv = inject(CourseService);
   private userSrv = inject(UserService);
@@ -40,8 +40,6 @@ export class AssignmentsPageComponent implements OnInit {
   activeCourses = computed(() => this.courses().filter(c => c.active));
 
   statuses = Object.entries(STATUS_LABELS) as [AssignmentStatus, string][];
-  statusLabel = STATUS_LABELS;
-  statusTag = STATUS_TAGS;
 
   filters = inject(FormBuilder).nonNullable.group({
     stato: '', categoria: '', corso: '', dipendente: '', scadenzaDa: '', scadenzaA: ''
@@ -82,13 +80,6 @@ export class AssignmentsPageComponent implements OnInit {
   resetFilters() {
     this.filters.reset();
   }
-
-  // si può cambiare scadenza / annullare solo se non è già completata o annullata
-  isOpen(a: Assignment) {
-    return a.status === 'assigned' || a.status === 'expired';
-  }
-
-  isLate = isLate;
 
   openCreate() {
     const ref = this.modal.open(AssignmentFormModalComponent, { centered: true, backdrop: 'static', size: 'lg' });

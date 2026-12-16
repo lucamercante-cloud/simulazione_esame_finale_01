@@ -11,12 +11,12 @@ import { StatisticsFilters, StatisticsRow } from '../../entities/statistics.enti
 import { StatisticsService } from '../../services/statistics.service';
 
 @Component({
-  selector: 'app-statistics-page',
+  selector: 'app-statistics-page-referent',
   imports: [ReactiveFormsModule, DatePipe, DecimalPipe],
-  templateUrl: './statistics-page.component.html',
-  styleUrl: './statistics-page.component.css'
+  templateUrl: './statistics-page-referent.component.html',
+  styleUrl: './statistics-page-referent.component.css'
 })
-export class StatisticsPageComponent implements OnInit {
+export class StatisticsPageReferentComponent implements OnInit {
   private statisticsSrv = inject(StatisticsService);
   private courseSrv = inject(CourseService);
   private userSrv = inject(UserService);
@@ -44,7 +44,7 @@ export class StatisticsPageComponent implements OnInit {
     );
     this.userSrv.list('dipendente').subscribe(users => this.employees.set(users));
 
-    // l'indirizzo è la fonte dei filtri (vedi AssignmentsPageComponent)
+    // l'indirizzo è la fonte dei filtri (vedi AssignmentsPageReferentComponent)
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       const value = Object.fromEntries(Object.keys(this.filters.controls).map(key => [key, params.get(key) ?? '']));
       this.filters.reset(value, { emitEvent: false });

@@ -5,19 +5,19 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '../../services/toast.service';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal.component';
-import { CourseCardComponent } from '../../components/course-card/course-card.component';
+import { CourseRowReferentComponent } from '../../components/course-row-referent/course-row-referent.component';
 import { CourseFormModalComponent } from '../../components/course-form-modal/course-form-modal.component';
 import { toQueryParams } from '../../utils/query-params';
 import { Course, CourseFilters } from '../../entities/course.entity';
 import { CourseService } from '../../services/course.service';
 
 @Component({
-  selector: 'app-courses-page',
-  imports: [ReactiveFormsModule, CourseCardComponent],
-  templateUrl: './courses-page.component.html',
-  styleUrl: './courses-page.component.css'
+  selector: 'app-courses-page-referent',
+  imports: [ReactiveFormsModule, CourseRowReferentComponent],
+  templateUrl: './courses-page-referent.component.html',
+  styleUrl: './courses-page-referent.component.css'
 })
-export class CoursesPageComponent implements OnInit {
+export class CoursesPageReferentComponent implements OnInit {
   private courseSrv = inject(CourseService);
   private modal = inject(NgbModal);
   private router = inject(Router);

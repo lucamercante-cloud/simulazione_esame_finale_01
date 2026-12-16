@@ -42,7 +42,7 @@
 } @else {
   <div class="card-grid">
     @for (a of assignments(); track a.id) {
-      <app-assignment-card [assignment]="a" (cardClick)="open(a)" (completeClick)="complete(a)" />
+      <app-assignment-card-employee [assignment]="a" (cardClick)="open(a)" (completeClick)="complete(a)" />
     }
   </div>
 }

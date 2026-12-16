@@ -1,0 +1,24 @@
+    <td data-label="">
+      <div class="fw-semibold">{{ assignment().employee.fullName }}</div>
+      <div class="small text-secondary">{{ assignment().employee.email }}</div>
+    </td>
+    <td data-label="Corso">
+      <div class="fw-semibold">{{ assignment().course.title }}</div>
+      <div class="small text-secondary">{{ assignment().course.category }} · {{ assignment().course.durationHours }} h</div>
+    </td>
+    <td class="text-nowrap" data-label="Assegnato il">{{ assignment().assignedAt | date: 'dd/MM/yyyy' }}</td>
+    <td class="text-nowrap" data-label="Scadenza">{{ assignment().dueDate | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+    <td data-label="Stato"><span class="tag" [class]="'tag ' + statusTag[assignment().status]">{{ statusLabel[assignment().status] }}</span></td>
+    <td class="text-nowrap" data-label="Completato il">
+      @if (assignment().completedAt) {
+        {{ assignment().completedAt | date: 'dd/MM/yyyy' }}
+        @if (isLate(assignment())) { <div class="small text-danger">In ritardo</div> }
+      } @else { <span class="text-secondary">—</span> }
+    </td>
+    <td class="text-end text-nowrap" data-label="">
+      @if (isOpen(assignment())) {
+        <button type="button" class="btn btn-outline-dark btn-sm" (click)="editDueClick.emit()">Scadenza</button>
+        <button type="button" class="btn btn-outline-dark btn-sm ms-1" (click)="cancelClick.emit()">Annulla</button>
+      }
+      <button type="button" class="btn btn-danger btn-sm ms-1" (click)="removeClick.emit()">Elimina</button>
+    </td>

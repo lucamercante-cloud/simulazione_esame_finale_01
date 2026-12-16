@@ -27,19 +27,32 @@
   <button type="button" class="btn btn-outline-dark" [disabled]="!hasFilters()" (click)="resetFilters()">Azzera filtri</button>
 </form>
 
-@if (loading()) {
-  <div class="panel"><p class="panel-message">Caricamento in corso...</p></div>
-} @else if (total() === 0) {
-  <div class="panel">
+<div class="panel">
+  @if (loading()) {
+    <p class="panel-message">Caricamento in corso...</p>
+  } @else if (total() === 0) {
     <p class="panel-message">
       {{ hasFilters() ? 'Nessun corso corrisponde ai filtri.' : 'Non ci sono ancora corsi. Crea il primo con "Nuovo corso".' }}
     </p>
-  </div>
-} @else {
-  <div class="card-grid">
-    @for (c of courses(); track c.id) {
-      <app-course-card [course]="c" (cardClick)="showAssignments(c)" (editClick)="openForm(c)"
-        (deactivateClick)="deactivate(c)" (removeClick)="remove(c)" />
-    }
-  </div>
-}
+  } @else {
+    <table class="table table-app">
+      <thead>
+        <tr>
+          <th>Corso</th>
+          <th>Categoria</th>
+          <th class="text-end">Durata</th>
+          <th>Tipo</th>
+          <th>Stato</th>
+          <th class="text-end">Assegnazioni</th>
+          <th class="text-end">Azioni</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of courses(); track c.id) {
+          <tr app-course-row-referent [course]="c" (rowClick)="showAssignments(c)" (editClick)="openForm(c)"
+            (deactivateClick)="deactivate(c)" (removeClick)="remove(c)"></tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

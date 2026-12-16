@@ -1,0 +1,22 @@
+<td data-label="">
+  <div class="fw-semibold">{{ course().title }}</div>
+  @if (course().description) { <div class="small text-secondary">{{ course().description }}</div> }
+</td>
+<td data-label="Categoria">{{ course().category }}</td>
+<td class="text-end text-nowrap" data-label="Durata">{{ course().durationHours }} h</td>
+<td data-label="Tipo">
+  @if (course().mandatory) { <span class="tag tag-warn">Obbligatorio</span> } @else { <span class="text-secondary">Facoltativo</span> }
+</td>
+<td data-label="Stato">
+  <span class="tag" [class.tag-ok]="course().active" [class.tag-off]="!course().active">{{ course().active ? 'Attivo' : 'Non attivo' }}</span>
+</td>
+<td class="text-end" data-label="Assegnazioni">{{ course().assignmentsCount }}</td>
+<td class="text-end text-nowrap" data-label="" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">
+  <button type="button" class="btn btn-outline-dark btn-sm" (click)="editClick.emit()">Modifica</button>
+  @if (course().active) {
+    <button type="button" class="btn btn-outline-dark btn-sm ms-1" (click)="deactivateClick.emit()">Disattiva</button>
+  }
+  @if (course().assignmentsCount === 0) {
+    <button type="button" class="btn btn-danger btn-sm ms-1" (click)="removeClick.emit()">Elimina</button>
+  }
+</td>

@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ToastService } from '../../services/toast.service';
-import { AssignmentCardComponent } from '../../components/assignment-card/assignment-card.component';
+import { AssignmentCardEmployeeComponent } from '../../components/assignment-card-employee/assignment-card-employee.component';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal.component';
 import { toQueryParams } from '../../utils/query-params';
 import { Assignment, AssignmentFilters, AssignmentStatus, canComplete, STATUS_LABELS } from '../../entities/assignment.entity';
@@ -12,12 +12,12 @@ import { AssignmentService } from '../../services/assignment.service';
 
 // Area del dipendente: il backend restituisce SOLO le sue assegnazioni
 @Component({
-  selector: 'app-my-courses-page',
-  imports: [ReactiveFormsModule, AssignmentCardComponent],
-  templateUrl: './my-courses-page.component.html',
-  styleUrl: './my-courses-page.component.css'
+  selector: 'app-courses-page-employee',
+  imports: [ReactiveFormsModule, AssignmentCardEmployeeComponent],
+  templateUrl: './courses-page-employee.component.html',
+  styleUrl: './courses-page-employee.component.css'
 })
-export class MyCoursesPageComponent implements OnInit {
+export class CoursesPageEmployeeComponent implements OnInit {
   private assignmentSrv = inject(AssignmentService);
   private modal = inject(NgbModal);
   private toast = inject(ToastService);
@@ -37,7 +37,7 @@ export class MyCoursesPageComponent implements OnInit {
   ngOnInit() {
     this.loadCategories();
 
-    // l'indirizzo è la fonte dei filtri (vedi AssignmentsPageComponent)
+    // l'indirizzo è la fonte dei filtri (vedi AssignmentsPageReferentComponent)
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       const value = Object.fromEntries(Object.keys(this.filters.controls).map(key => [key, params.get(key) ?? '']));
       this.filters.reset(value, { emitEvent: false });
